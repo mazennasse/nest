@@ -1,0 +1,17 @@
+import { Controller, Get } from '@nestjs/common';
+import { ProductService } from './product.service.js';
+
+@Controller('product')
+export class ProductController {
+    constructor(private readonly productService:ProductService){}
+
+    @Get()
+    async list(){
+        const products=await this.productService.list()
+        return {allprod:products}
+    }
+
+
+
+
+}
